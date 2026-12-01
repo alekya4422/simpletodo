@@ -1,0 +1,48 @@
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.todo-item:last-child {
+  margin-bottom: 0;
+}
+
+.todo-title {
+  color: #000000;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.4;
+}
+
+@media screen and (min-width: 768px) {
+  .todo-title {
+    font-size: 22px;
+  }
+}
+
+.delete-button {
+  background-color: transparent;
+  color: #ff0b37;
+  border: 1px solid #ff0b37;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+}
+
+@media screen and (min-width: 768px) {
+  .delete-button {
+    padding: 8px 18px;
+    font-size: 16px;
+  }
+}
+
