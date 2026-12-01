@@ -10,6 +10,22 @@
   margin-bottom: 0;
 }
 
+.todo-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.todo-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+  accent-color: #ff8542;
+}
+
 .todo-title {
   color: #000000;
   font-family: 'Roboto', sans-serif;
@@ -17,12 +33,59 @@
   font-weight: 400;
   margin: 0;
   line-height: 1.4;
+  word-break: break-word;
 }
 
 @media screen and (min-width: 768px) {
   .todo-title {
-    font-size: 22px;
+    font-size: 20px;
   }
+}
+
+.completed-todo {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+.edit-todo-input {
+  flex-grow: 1;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  color: #000000;
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+}
+
+.edit-todo-input:focus {
+  border-color: #ff8542;
+}
+
+.todo-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.edit-button,
+.save-button {
+  background-color: transparent;
+  color: #ff8542;
+  border: 1px solid #ff8542;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.save-button {
+  background-color: #ff8542;
+  color: #ffffff;
 }
 
 .delete-button {
@@ -36,13 +99,13 @@
   font-weight: 500;
   cursor: pointer;
   outline: none;
-  flex-shrink: 0;
 }
 
 @media screen and (min-width: 768px) {
+  .edit-button,
+  .save-button,
   .delete-button {
     padding: 8px 18px;
     font-size: 16px;
   }
 }
-
