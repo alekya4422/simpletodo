@@ -180,4 +180,5 @@ const SimpleTodos = () => {
   )
 }
 
+export {SimpleTodos}
 export default SimpleTodos

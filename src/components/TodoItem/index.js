@@ -18,21 +18,38 @@ const TodoItem = props => {
     onClickCheckboxInput,
     updateTodoTitle,
     onEditedTask,
+    editTodoItem,
+    saveTodoItem,
   } = props
 
   const details = todoDetails || todoItem || {}
-  const {id, title, isChecked = false} = details
+  const {id} = details
+  const title = details.title !== undefined ? details.title : details.text || ''
+  const isChecked =
+    details.isChecked !== undefined
+      ? details.isChecked
+      : details.completed !== undefined
+        ? details.completed
+        : false
 
   const onDeleteHandler = onDelete || deleteTodo || deleteTodoList
   const onToggleHandler = onToggle || toggleTodoComplete || onClickCheckboxInput
-  const onUpdateHandler = updateTodoTitle || onEditedTask
+  const onUpdateHandler = saveTodoItem || updateTodoTitle || onEditedTask
 
   const isParentControlled = typeof isEditingProp === 'boolean'
+  const isItemControlled = details.isEdited !== undefined
 
-  const [isEditingState, setIsEditingState] = useState(false)
+  const [isEditingState, setIsEditingState] = useState(
+    details.isEdited === false,
+  )
   const [editedTitleState, setEditedTitleState] = useState(title)
 
-  const isEditing = isParentControlled ? isEditingProp : isEditingState
+  const isEditing = isParentControlled
+    ? isEditingProp
+    : isItemControlled
+      ? details.isEdited === false
+      : isEditingState
+
   const editedTitle = isParentControlled
     ? editTextProp !== undefined
       ? editTextProp
@@ -52,10 +69,15 @@ const TodoItem = props => {
   }
 
   const onClickEdit = () => {
+    if (editTodoItem) {
+      editTodoItem(id)
+    }
+
     if (isParentControlled && onEdit) {
       onEdit(details)
       return
     }
+
     setEditedTitleState(title)
     setIsEditingState(true)
   }
@@ -71,7 +93,10 @@ const TodoItem = props => {
     if (trimmedTitle !== '' && onUpdateHandler) {
       onUpdateHandler(id, trimmedTitle)
     }
-    setIsEditingState(false)
+
+    if (!isItemControlled) {
+      setIsEditingState(false)
+    }
   }
 
   const onChangeEditInput = event => {
