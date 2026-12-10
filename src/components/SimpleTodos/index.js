@@ -1,5 +1,4 @@
 import {useState} from 'react'
-import TodoItem from '../TodoItem'
 import './index.css'
 
 export const initialTodosList = [
@@ -118,10 +117,6 @@ const SimpleTodos = () => {
     setEditText(todo.title)
   }
 
-  const onChangeEditText = event => {
-    setEditText(event.target.value)
-  }
-
   const onClickSave = id => {
     const trimmedTitle = editText.trim()
     if (trimmedTitle !== '') {
@@ -155,25 +150,66 @@ const SimpleTodos = () => {
           </button>
         </div>
         <ul className="todos-list">
-          {todosList.map(eachTodo => (
-            <TodoItem
-              key={eachTodo.id}
-              todoDetails={eachTodo}
-              todoItem={eachTodo}
-              isEditing={editingId === eachTodo.id}
-              editText={editText}
-              onChangeEditText={onChangeEditText}
-              onEdit={onClickEdit}
-              onSave={onClickSave}
-              onDelete={deleteTodo}
-              deleteTodo={deleteTodo}
-              onToggle={toggleTodoComplete}
-              toggleTodoComplete={toggleTodoComplete}
-              onClickCheckboxInput={toggleTodoComplete}
-              updateTodoTitle={onClickSave}
-              onEditedTask={onClickSave}
-            />
-          ))}
+          {todosList.map(eachTodo => {
+            const isEditing = editingId === eachTodo.id
+            const titleClassName = eachTodo.isChecked
+              ? 'todo-title completed-todo'
+              : 'todo-title'
+            const titleStyle = eachTodo.isChecked
+              ? {textDecoration: 'line-through'}
+              : undefined
+
+            return (
+              <li key={eachTodo.id} className="todo-item">
+                <div className="todo-content">
+                  <input
+                    type="checkbox"
+                    className="todo-checkbox"
+                    checked={eachTodo.isChecked === true}
+                    onChange={() => toggleTodoComplete(eachTodo.id)}
+                  />
+                  {isEditing ? (
+                    <input
+                      type="text"
+                      className="edit-todo-input"
+                      value={editText}
+                      onChange={event => setEditText(event.target.value)}
+                    />
+                  ) : (
+                    <p className={titleClassName} style={titleStyle}>
+                      {eachTodo.title}
+                    </p>
+                  )}
+                </div>
+                <div className="todo-actions">
+                  {isEditing ? (
+                    <button
+                      type="button"
+                      className="save-button"
+                      onClick={() => onClickSave(eachTodo.id)}
+                    >
+                      Save
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="edit-button"
+                      onClick={() => onClickEdit(eachTodo)}
+                    >
+                      Edit
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="delete-button"
+                    onClick={() => deleteTodo(eachTodo.id)}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </div>
