@@ -2,18 +2,37 @@ import {useState} from 'react'
 import './index.css'
 
 const TodoItem = props => {
-  const {todoDetails, deleteTodo, toggleTodoComplete, updateTodoTitle} = props
-  const {id, title, isChecked = false} = todoDetails
+  const {
+    todoDetails,
+    todoItem,
+    deleteTodo,
+    deleteTodoList,
+    toggleTodoComplete,
+    onClickCheckboxInput,
+    updateTodoTitle,
+    onEditedTask,
+  } = props
+
+  const details = todoDetails || todoItem || {}
+  const {id, title, isChecked = false} = details
+
+  const onDelete = deleteTodo || deleteTodoList
+  const onToggle = toggleTodoComplete || onClickCheckboxInput
+  const onUpdate = updateTodoTitle || onEditedTask
 
   const [isEditing, setIsEditing] = useState(false)
   const [editedTitle, setEditedTitle] = useState(title)
 
   const onClickDelete = () => {
-    deleteTodo(id)
+    if (onDelete) {
+      onDelete(id)
+    }
   }
 
   const onChangeCheckbox = () => {
-    toggleTodoComplete(id)
+    if (onToggle) {
+      onToggle(id)
+    }
   }
 
   const onClickEdit = () => {
@@ -23,8 +42,8 @@ const TodoItem = props => {
 
   const onClickSave = () => {
     const trimmedTitle = editedTitle.trim()
-    if (trimmedTitle !== '') {
-      updateTodoTitle(id, trimmedTitle)
+    if (trimmedTitle !== '' && onUpdate) {
+      onUpdate(id, trimmedTitle)
     }
     setIsEditing(false)
   }
@@ -36,6 +55,7 @@ const TodoItem = props => {
   const titleClassName = isChecked
     ? 'todo-title completed-todo'
     : 'todo-title'
+  const titleStyle = isChecked ? {textDecoration: 'line-through'} : undefined
 
   return (
     <li className="todo-item">
@@ -50,11 +70,14 @@ const TodoItem = props => {
           <input
             type="text"
             className="edit-todo-input"
+            placeholder="Edit Title"
             value={editedTitle}
             onChange={onChangeEditInput}
           />
         ) : (
-          <p className={titleClassName}>{title}</p>
+          <p className={titleClassName} style={titleStyle}>
+            {title}
+          </p>
         )}
       </div>
       <div className="todo-actions">

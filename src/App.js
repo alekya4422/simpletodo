@@ -1,7 +1,6 @@
-import SimpleTodo from './components/SimpleTodo'
+import SimpleTodos from './components/SimpleTodos'
 import './App.css'
 
-const App = () => <SimpleTodo />
+const App = () => <SimpleTodos />
 
 export default App
-
