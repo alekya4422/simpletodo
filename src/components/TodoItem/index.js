@@ -5,8 +5,15 @@ const TodoItem = props => {
   const {
     todoDetails,
     todoItem,
+    isEditing: isEditingProp,
+    editText: editTextProp,
+    onChangeEditText,
+    onEdit,
+    onSave,
+    onDelete,
     deleteTodo,
     deleteTodoList,
+    onToggle,
     toggleTodoComplete,
     onClickCheckboxInput,
     updateTodoTitle,
@@ -16,40 +23,63 @@ const TodoItem = props => {
   const details = todoDetails || todoItem || {}
   const {id, title, isChecked = false} = details
 
-  const onDelete = deleteTodo || deleteTodoList
-  const onToggle = toggleTodoComplete || onClickCheckboxInput
-  const onUpdate = updateTodoTitle || onEditedTask
+  const onDeleteHandler = onDelete || deleteTodo || deleteTodoList
+  const onToggleHandler = onToggle || toggleTodoComplete || onClickCheckboxInput
+  const onUpdateHandler = updateTodoTitle || onEditedTask
 
-  const [isEditing, setIsEditing] = useState(false)
-  const [editedTitle, setEditedTitle] = useState(title)
+  const isParentControlled = typeof isEditingProp === 'boolean'
+
+  const [isEditingState, setIsEditingState] = useState(false)
+  const [editedTitleState, setEditedTitleState] = useState(title)
+
+  const isEditing = isParentControlled ? isEditingProp : isEditingState
+  const editedTitle = isParentControlled
+    ? editTextProp !== undefined
+      ? editTextProp
+      : title
+    : editedTitleState
 
   const onClickDelete = () => {
-    if (onDelete) {
-      onDelete(id)
+    if (onDeleteHandler) {
+      onDeleteHandler(id)
     }
   }
 
   const onChangeCheckbox = () => {
-    if (onToggle) {
-      onToggle(id)
+    if (onToggleHandler) {
+      onToggleHandler(id)
     }
   }
 
   const onClickEdit = () => {
-    setEditedTitle(title)
-    setIsEditing(true)
+    if (isParentControlled && onEdit) {
+      onEdit(details)
+      return
+    }
+    setEditedTitleState(title)
+    setIsEditingState(true)
   }
 
   const onClickSave = () => {
     const trimmedTitle = editedTitle.trim()
-    if (trimmedTitle !== '' && onUpdate) {
-      onUpdate(id, trimmedTitle)
+
+    if (isParentControlled && onSave) {
+      onSave(id)
+      return
     }
-    setIsEditing(false)
+
+    if (trimmedTitle !== '' && onUpdateHandler) {
+      onUpdateHandler(id, trimmedTitle)
+    }
+    setIsEditingState(false)
   }
 
   const onChangeEditInput = event => {
-    setEditedTitle(event.target.value)
+    if (isParentControlled && onChangeEditText) {
+      onChangeEditText(event)
+      return
+    }
+    setEditedTitleState(event.target.value)
   }
 
   const titleClassName = isChecked

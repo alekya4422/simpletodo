@@ -65,6 +65,8 @@ const parseTodoInput = rawInput => {
 const SimpleTodos = () => {
   const [todosList, setTodosList] = useState(initialTodosList)
   const [inputText, setInputText] = useState('')
+  const [editingId, setEditingId] = useState(null)
+  const [editText, setEditText] = useState('')
 
   const onChangeInput = event => {
     setInputText(event.target.value)
@@ -98,6 +100,7 @@ const SimpleTodos = () => {
 
   const deleteTodo = id => {
     setTodosList(prevTodos => prevTodos.filter(eachTodo => eachTodo.id !== id))
+    setEditingId(prevEditingId => (prevEditingId === id ? null : prevEditingId))
   }
 
   const toggleTodoComplete = id => {
@@ -110,12 +113,25 @@ const SimpleTodos = () => {
     )
   }
 
-  const updateTodoTitle = (id, newTitle) => {
-    setTodosList(prevTodos =>
-      prevTodos.map(eachTodo =>
-        eachTodo.id === id ? {...eachTodo, title: newTitle} : eachTodo,
-      ),
-    )
+  const onClickEdit = todo => {
+    setEditingId(todo.id)
+    setEditText(todo.title)
+  }
+
+  const onChangeEditText = event => {
+    setEditText(event.target.value)
+  }
+
+  const onClickSave = id => {
+    const trimmedTitle = editText.trim()
+    if (trimmedTitle !== '') {
+      setTodosList(prevTodos =>
+        prevTodos.map(eachTodo =>
+          eachTodo.id === id ? {...eachTodo, title: trimmedTitle} : eachTodo,
+        ),
+      )
+    }
+    setEditingId(null)
   }
 
   return (
@@ -144,12 +160,18 @@ const SimpleTodos = () => {
               key={eachTodo.id}
               todoDetails={eachTodo}
               todoItem={eachTodo}
+              isEditing={editingId === eachTodo.id}
+              editText={editText}
+              onChangeEditText={onChangeEditText}
+              onEdit={onClickEdit}
+              onSave={onClickSave}
+              onDelete={deleteTodo}
               deleteTodo={deleteTodo}
-              deleteTodoList={deleteTodo}
+              onToggle={toggleTodoComplete}
               toggleTodoComplete={toggleTodoComplete}
               onClickCheckboxInput={toggleTodoComplete}
-              updateTodoTitle={updateTodoTitle}
-              onEditedTask={updateTodoTitle}
+              updateTodoTitle={onClickSave}
+              onEditedTask={onClickSave}
             />
           ))}
         </ul>
