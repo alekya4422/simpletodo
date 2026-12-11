@@ -1,4 +1,6 @@
 import {useState} from 'react'
+import TodoItem from '../TodoItem'
+import AddButton from '../AddButton'
 import './index.css'
 
 export const initialTodosList = [
@@ -141,75 +143,22 @@ const SimpleTodos = () => {
             value={inputText}
             onChange={onChangeInput}
           />
-          <button
-            type="button"
-            className="add-todo-button"
-            onClick={onAddTodo}
-          >
-            Add
-          </button>
+          <AddButton onClick={onAddTodo} />
         </div>
         <ul className="todos-list">
-          {todosList.map(eachTodo => {
-            const isEditing = editingId === eachTodo.id
-            const titleClassName = eachTodo.isChecked
-              ? 'todo-title completed-todo'
-              : 'todo-title'
-            const titleStyle = eachTodo.isChecked
-              ? {textDecoration: 'line-through'}
-              : undefined
-
-            return (
-              <li key={eachTodo.id} className="todo-item">
-                <div className="todo-content">
-                  <input
-                    type="checkbox"
-                    className="todo-checkbox"
-                    checked={eachTodo.isChecked === true}
-                    onChange={() => toggleTodoComplete(eachTodo.id)}
-                  />
-                  {isEditing ? (
-                    <input
-                      type="text"
-                      className="edit-todo-input"
-                      value={editText}
-                      onChange={event => setEditText(event.target.value)}
-                    />
-                  ) : (
-                    <p className={titleClassName} style={titleStyle}>
-                      {eachTodo.title}
-                    </p>
-                  )}
-                </div>
-                <div className="todo-actions">
-                  {isEditing ? (
-                    <button
-                      type="button"
-                      className="save-button"
-                      onClick={() => onClickSave(eachTodo.id)}
-                    >
-                      Save
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      className="edit-button"
-                      onClick={() => onClickEdit(eachTodo)}
-                    >
-                      Edit
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    className="delete-button"
-                    onClick={() => deleteTodo(eachTodo.id)}
-                  >
-                    Delete
-                  </button>
-                </div>
-              </li>
-            )
-          })}
+          {todosList.map(eachTodo => (
+            <TodoItem
+              key={eachTodo.id}
+              todoDetails={eachTodo}
+              isEditing={editingId === eachTodo.id}
+              editText={editText}
+              onChangeEditText={event => setEditText(event.target.value)}
+              onEdit={onClickEdit}
+              onSave={onClickSave}
+              onDelete={deleteTodo}
+              onToggle={toggleTodoComplete}
+            />
+          ))}
         </ul>
       </div>
     </div>

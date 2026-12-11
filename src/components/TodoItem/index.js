@@ -1,4 +1,7 @@
 import {useState} from 'react'
+import EditButton from '../EditButton'
+import SaveButton from '../SaveButton'
+import DeleteButton from '../DeleteButton'
 import './index.css'
 
 const TodoItem = props => {
@@ -137,29 +140,11 @@ const TodoItem = props => {
       </div>
       <div className="todo-actions">
         {isEditing ? (
-          <button
-            type="button"
-            className="save-button"
-            onClick={onClickSave}
-          >
-            Save
-          </button>
+          <SaveButton onClick={onClickSave} />
         ) : (
-          <button
-            type="button"
-            className="edit-button"
-            onClick={onClickEdit}
-          >
-            Edit
-          </button>
+          <EditButton onClick={onClickEdit} />
         )}
-        <button
-          type="button"
-          className="delete-button"
-          onClick={onClickDelete}
-        >
-          Delete
-        </button>
+        <DeleteButton onClick={onClickDelete} />
       </div>
     </li>
   )
