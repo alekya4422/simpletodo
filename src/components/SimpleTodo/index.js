@@ -1,1 +1,1 @@
-export {default, initialTodosList} from '../SimpleTodos'
+export {default, initialTodosList, SimpleTodos} from '../SimpleTodos'
