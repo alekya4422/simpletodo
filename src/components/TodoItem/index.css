@@ -3,36 +3,108 @@
   justify-content: space-between;
   align-items: center;
   list-style-type: none;
+  padding: 10px 0px;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.todo-content {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  margin-right: 12px;
+  min-width: 0;
+}
+
+.todo-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-right: 12px;
+  cursor: pointer;
+  accent-color: #ff8542;
+  flex-shrink: 0;
 }
 
 .title {
   font-family: 'Roboto';
   font-size: 16px;
   color: #000000;
+  margin: 0px;
+  word-break: break-word;
 }
 
+.completed-title {
+  text-decoration: line-through;
+  color: #888888;
+}
+
+.edit-input {
+  flex-grow: 1;
+  font-family: 'Roboto';
+  font-size: 16px;
+  color: #000000;
+  border: 1px solid #ff8542;
+  border-radius: 6px;
+  padding: 4px 10px;
+  outline: none;
+}
+
+.todo-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.edit-btn,
+.save-btn,
 .delete-btn {
   font-family: 'Roboto';
   font-size: 14px;
   font-weight: 400;
-  color: #ff0b37;
-  background-color: #ffffff;
-  border: 1px solid #ff0b37;
   border-radius: 6px;
-  padding: 4px 8px;
-  margin-left: 16px;
+  padding: 4px 10px;
   outline: none;
   cursor: pointer;
 }
 
+.edit-btn {
+  color: #ff8542;
+  background-color: #ffffff;
+  border: 1px solid #ff8542;
+}
+
+.save-btn {
+  color: #ffffff;
+  background-color: #ff8542;
+  border: 1px solid #ff8542;
+}
+
+.delete-btn {
+  color: #ff0b37;
+  background-color: #ffffff;
+  border: 1px solid #ff0b37;
+  margin-left: 8px;
+}
+
 @media screen and (min-width: 768px) {
-  .title {
-    font-size: 24px;
+  .title,
+  .edit-input {
+    font-size: 22px;
+  }
+
+  .todo-checkbox {
+    width: 20px;
+    height: 20px;
+    margin-right: 16px;
+  }
+
+  .edit-btn,
+  .save-btn,
+  .delete-btn {
+    font-size: 16px;
+    padding: 8px 16px;
   }
 
   .delete-btn {
-    font-size: 18px;
-    padding: 8px 16px;
-    margin-left: 16px;
+    margin-left: 12px;
   }
 }

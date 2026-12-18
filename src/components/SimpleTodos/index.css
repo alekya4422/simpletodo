@@ -27,7 +27,46 @@
 }
 
 .todos-list {
+  width: 100%;
   padding-left: 0px;
+}
+
+.add-todo-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.todo-input {
+  flex-grow: 1;
+  font-family: 'Roboto';
+  font-size: 14px;
+  color: #000000;
+  background-color: #ffffff;
+  border: 1px solid #ff8542;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-right: 12px;
+  outline: none;
+}
+
+.add-btn {
+  font-family: 'Roboto';
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #ff8542;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 16px;
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+}
+
+.add-btn:hover {
+  background-color: #e66e2c;
 }
 
 @media screen and (min-width: 768px) {
@@ -38,6 +77,16 @@
 
   .heading {
     font-size: 48px;
-    margin: 32px 0px 48px;
+    margin: 32px 0px 36px;
+  }
+
+  .todo-input {
+    font-size: 18px;
+    padding: 10px 16px;
+  }
+
+  .add-btn {
+    font-size: 18px;
+    padding: 11px 24px;
   }
 }

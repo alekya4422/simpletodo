@@ -39,7 +39,53 @@ const initialTodosList = [
 
 class SimpleTodos extends Component {
   state = {
-    todoList: initialTodosList,
+    todoList: initialTodosList.map(eachTodo => ({
+      ...eachTodo,
+      isCompleted: false,
+    })),
+    inputText: '',
+  }
+
+  onChangeInput = event => {
+    this.setState({inputText: event.target.value})
+  }
+
+  onAddTodo = event => {
+    event.preventDefault()
+    const {inputText, todoList} = this.state
+    const trimmedInput = inputText.trim()
+
+    if (trimmedInput === '') {
+      return
+    }
+
+    const match = trimmedInput.match(/^(.*\S)\s+(\d+)$/)
+    let title = trimmedInput
+    let count = 1
+
+    if (match) {
+      const parsedCount = parseInt(match[2], 10)
+      if (parsedCount > 0) {
+        title = match[1].trim()
+        count = parsedCount
+      }
+    }
+
+    const maxId =
+      todoList.length > 0
+        ? Math.max(...todoList.map(eachTodo => eachTodo.id))
+        : 0
+
+    const newTodos = Array.from({length: count}, (_, index) => ({
+      id: maxId + 1 + index,
+      title,
+      isCompleted: false,
+    }))
+
+    this.setState({
+      todoList: [...todoList, ...newTodos],
+      inputText: '',
+    })
   }
 
   deleteTodo = id => {
@@ -51,19 +97,51 @@ class SimpleTodos extends Component {
     })
   }
 
+  toggleComplete = id => {
+    this.setState(prevState => ({
+      todoList: prevState.todoList.map(eachTodo =>
+        eachTodo.id === id
+          ? {...eachTodo, isCompleted: !eachTodo.isCompleted}
+          : eachTodo,
+      ),
+    }))
+  }
+
+  updateTodoTitle = (id, updatedTitle) => {
+    this.setState(prevState => ({
+      todoList: prevState.todoList.map(eachTodo =>
+        eachTodo.id === id ? {...eachTodo, title: updatedTitle} : eachTodo,
+      ),
+    }))
+  }
+
   render() {
-    const {todoList} = this.state
+    const {todoList, inputText} = this.state
 
     return (
       <div className="simple-todos-app-container">
         <div className="simple-todos-container">
           <h1 className="heading">Simple Todos</h1>
+          <form className="add-todo-container" onSubmit={this.onAddTodo}>
+            <input
+              type="text"
+              className="todo-input"
+              placeholder="Enter todo or 'title count'"
+              value={inputText}
+              onChange={this.onChangeInput}
+            />
+            <button type="submit" className="add-btn">
+              Add
+            </button>
+          </form>
           <ul className="todos-list">
             {todoList.map(eachTodo => (
               <TodoItem
                 key={eachTodo.id}
                 todoDetails={eachTodo}
                 deleteTodo={this.deleteTodo}
+                toggleComplete={this.toggleComplete}
+                updateTodoTitle={this.updateTodoTitle}
               />
             ))}
           </ul>
